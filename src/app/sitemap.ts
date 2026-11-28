@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { services } from "@/lib/services";
 
-const baseUrl = "https://dgcctechltd.com";
+const baseUrl = "https://www.dgcctechsolutions.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const updated = new Date();
