@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import DgccLanding from "@/components/dgcc-landing";
+import ContactPageContent from "@/components/contact-page";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact DGCC TECH Limited",
   description:
-    "Contact DGCC Tech Limited for technology services, support, training, printing, and business enquiries.",
+    "Contact DGCC TECH Limited for IT support in Ogun State, computer engineering services, web development, technology training and business enquiries.",
 };
 
 export default async function ContactPage({
@@ -13,28 +13,5 @@ export default async function ContactPage({
   searchParams: Promise<{ service?: string }>;
 }) {
   const { service } = await searchParams;
-  const serviceOptions = [
-    "Website Design and Development",
-    "Cyber security",
-    "Computer Engineering and IT support",
-    "Branding and Graphic designing",
-    "General Printing",
-    "Tech training",
-    "Desktop and Laptop Sales",
-    "Computer Accessories",
-    "IT consultancy",
-    "Online Registrations",
-    "Something else",
-  ];
-  const initialService =
-    serviceOptions.find((option) => option === service) ??
-    "Website Design and Development";
-
-  return (
-    <DgccLanding
-      key={`contact:${initialService}`}
-      page="contact"
-      initialService={initialService}
-    />
-  );
+  return <ContactPageContent initialService={service} />;
 }

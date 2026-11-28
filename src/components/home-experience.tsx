@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FaArrowRight, FaArrowUpRightFromSquare } from "react-icons/fa6";
+import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import { aosProps } from "@/lib/aos";
 import { createWhatsAppHref } from "@/lib/contact";
 import { services } from "@/lib/services";
@@ -44,7 +44,7 @@ export default function HomeExperience() {
           </div>
           <div className="home-manifesto-copy" {...aosProps("fade-left", { delay: 130 })}>
             <p>DGCC TECH connects digital solutions, technical support, creative production, technology products and practical learning under one roof. Start with the need in front of you; we help make the next step clearer.</p>
-            <Link href="/about" className="home-arrow-link">Meet DGCC TECH <FaArrowRight aria-hidden="true" /></Link>
+            <Link href="/about" className="home-arrow-link">Meet DGCC TECH <ArrowRight aria-hidden="true" /></Link>
           </div>
         </div>
       </section>
@@ -65,7 +65,7 @@ export default function HomeExperience() {
                 <article className="home-division-row" key={division.label} {...aosProps("fade-up", { delay: index * 75 })}>
                   <div className="home-division-number">{division.index}</div>
                   <div><p>{division.label}</p><h3>{division.title}</h3><span>{division.copy}</span></div>
-                  <Link href={division.href} aria-label={`Explore ${division.label}`}><FaArrowRight aria-hidden="true" /></Link>
+                  <Link href={division.href} aria-label={`Explore ${division.label}`}><ArrowRight aria-hidden="true" /></Link>
                 </article>
               ))}
             </div>
@@ -90,7 +90,7 @@ export default function HomeExperience() {
                 <p>01 / {featuredService.category}</p>
                 <h3>{featuredService.cardTitle}</h3>
                 <span>{featuredService.overview}</span>
-                <Link href={`/services/${featuredService.slug}`}>View website development <FaArrowRight aria-hidden="true" /></Link>
+                <Link href={`/services/${featuredService.slug}`}>View website development <ArrowRight aria-hidden="true" /></Link>
               </div>
             </article>
 
@@ -112,12 +112,12 @@ export default function HomeExperience() {
                     <Image src={service.image} alt={service.imageAlt} fill sizes="(max-width: 760px) 36vw, 18vw" />
                   </Link>
                   <div><p>{String(index + 4).padStart(2, "0")}</p><h3>{service.cardTitle}</h3><span>{service.description}</span></div>
-                  <Link href={`/services/${service.slug}`} className="home-service-ledger-link">View service <FaArrowRight aria-hidden="true" /></Link>
+                  <Link href={`/services/${service.slug}`} className="home-service-ledger-link">View service <ArrowRight aria-hidden="true" /></Link>
                 </article>
               ))}
             </div>
           </div>
-          <Link className="home-arrow-link home-arrow-link--dark" href="/services">See all services <FaArrowRight aria-hidden="true" /></Link>
+          <Link className="home-arrow-link home-arrow-link--dark" href="/services">See all services <ArrowRight aria-hidden="true" /></Link>
         </div>
       </section>
 
@@ -131,7 +131,7 @@ export default function HomeExperience() {
             <h2 id="engineering-title">Practical support for the technology you rely on.</h2>
             <p>When a computer needs attention, the next step should be clear. DGCC TECH provides hands-on computer repairs and setup for homes and offices, alongside remote IT support for clients outside the local area.</p>
             <p>Bring the issue, the device or the setup requirement to the conversation. The team can discuss the work needed and provide a quotation for the agreed support.</p>
-            <Link href="/services/computer-engineering-it-support" className="home-arrow-link home-arrow-link--dark">Explore computer engineering support <FaArrowRight aria-hidden="true" /></Link>
+            <Link href="/services/computer-engineering-it-support" className="home-arrow-link home-arrow-link--dark">Explore computer engineering support <ArrowRight aria-hidden="true" /></Link>
           </div>
         </div>
       </section>
@@ -142,7 +142,7 @@ export default function HomeExperience() {
             <p className="home-kicker">DGCC TECH SHOWROOM</p>
             <h2 id="showroom-title">Technology products without the guesswork.</h2>
             <p>Looking for a computer, an upgrade or the right peripheral? We discuss current options around your work, study or everyday needs. Availability, specifications and prices are confirmed directly with the team.</p>
-            <a className="btn btn-gold" target="_blank" rel="noopener noreferrer" href={createWhatsAppHref("Hello DGCC TECH, I would like to enquire about available computers or accessories.")}>Enquire about products <FaArrowUpRightFromSquare aria-hidden="true" /></a>
+            <a className="btn btn-gold" target="_blank" rel="noopener noreferrer" href={createWhatsAppHref("Hello DGCC TECH, I would like to enquire about available computers or accessories.")}>Enquire about products <ArrowUpRight aria-hidden="true" /></a>
           </div>
           <div className="home-showroom-photos" {...aosProps("fade-left", { delay: 80 })}>
             <figure className="home-showroom-primary"><Image src="/images/services/computer-sales.jpg" alt="Illustrative laptop and desktop equipment" fill sizes="(max-width: 820px) 100vw, 45vw" /></figure>
@@ -157,7 +157,7 @@ export default function HomeExperience() {
             <p className="home-kicker">PRINTING &amp; PRINT PRODUCTION</p>
             <h2 id="printing-title">From the artwork to materials people can hold.</h2>
             <p>DGCC TECH provides general printing and merchandising for business and everyday needs. Discuss business cards, flyers, banners, receipts, ID cards, calendars, T-shirts, mugs and other agreed printed materials with the same team that can support the design.</p>
-            <Link href="/services/general-printing" className="home-arrow-link home-arrow-link--dark">Explore printing services <FaArrowRight aria-hidden="true" /></Link>
+            <Link href="/services/general-printing" className="home-arrow-link home-arrow-link--dark">Explore printing services <ArrowRight aria-hidden="true" /></Link>
           </div>
           <figure className="home-printing-image" {...aosProps("fade-left", { delay: 80 })}>
             <Image src="/images/services/printing.jpg" alt="Illustrative professional printing equipment" fill sizes="(max-width: 820px) 100vw, 48vw" />
@@ -179,7 +179,7 @@ export default function HomeExperience() {
               ["Skills that can be put to work", "Explore practical technology and creative training through DGCC TECH Academy."],
             ].map(([title, copy], index) => <article key={title} {...aosProps("fade-up", { delay: index * 55 })}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{copy}</p></article>)}
           </div>
-          <Link href="/about" className="home-arrow-link home-arrow-link--dark">Learn more about DGCC TECH <FaArrowRight aria-hidden="true" /></Link>
+          <Link href="/about" className="home-arrow-link home-arrow-link--dark">Learn more about DGCC TECH <ArrowRight aria-hidden="true" /></Link>
         </div>
       </section>
 
@@ -189,28 +189,28 @@ export default function HomeExperience() {
           <div className="home-audience-list" {...aosProps("fade-left", { delay: 80 })}>
             <span>Businesses</span><span>Schools</span><span>Online sellers</span><span>Individuals</span><span>Clients abroad</span>
           </div>
-          <Link href="/about" className="home-arrow-link home-arrow-link--dark">Meet the people we serve <FaArrowRight aria-hidden="true" /></Link>
+          <Link href="/about" className="home-arrow-link home-arrow-link--dark">Meet the people we serve <ArrowRight aria-hidden="true" /></Link>
         </div>
       </section>
 
       <section className="home-proof section" aria-labelledby="portfolio-title">
         <div className="wrap home-proof-grid">
           <div className="home-proof-images" {...aosProps("fade-right")}><figure><Image src="/images/services/web-development.jpg" alt="Illustrative website development workspace" fill sizes="(max-width: 820px) 100vw, 45vw" /></figure><figure><Image src="/images/services/branding.jpg" alt="Illustrative graphic design workspace" fill sizes="(max-width: 820px) 55vw, 24vw" /></figure></div>
-          <div {...aosProps("fade-left", { delay: 80 })}><p className="home-kicker">PORTFOLIO APPROACH</p><h2 id="portfolio-title">Show the work responsibly, then let it speak.</h2><p>We share work only when it can be shown responsibly and with the right permission. Explore the types of website, design and print-production thinking DGCC TECH can bring to your next project, without overstating work that cannot be publicly shared.</p><Link href="/portfolio" className="home-arrow-link home-arrow-link--dark">Explore our portfolio approach <FaArrowRight aria-hidden="true" /></Link></div>
+          <div {...aosProps("fade-left", { delay: 80 })}><p className="home-kicker">PORTFOLIO APPROACH</p><h2 id="portfolio-title">Show the work responsibly, then let it speak.</h2><p>We share work only when it can be shown responsibly and with the right permission. Explore the types of website, design and print-production thinking DGCC TECH can bring to your next project, without overstating work that cannot be publicly shared.</p><Link href="/portfolio" className="home-arrow-link home-arrow-link--dark">Explore our portfolio approach <ArrowRight aria-hidden="true" /></Link></div>
         </div>
       </section>
 
       <section className="home-academy-feature">
         <div className="wrap home-academy-feature-grid">
           <div className="home-academy-image" {...aosProps("fade-right")}><Image src="/images/services/tech-training.jpg" alt="Illustrative technology training session" fill sizes="(max-width: 820px) 100vw, 50vw" /></div>
-          <div {...aosProps("fade-left", { delay: 80 })}><p className="home-kicker">DGCC TECH ACADEMY</p><h2>Learn skills you can put to work.</h2><p>Practical training is available in web development, graphic design, computer engineering and cyber security, with options for in-person and online learning.</p><Link className="btn btn-outline" href="/academy">Explore the Academy <FaArrowRight aria-hidden="true" /></Link></div>
+          <div {...aosProps("fade-left", { delay: 80 })}><p className="home-kicker">DGCC TECH ACADEMY</p><h2>Learn skills you can put to work.</h2><p>Practical training is available in web development, graphic design, computer engineering and cyber security, with options for in-person and online learning.</p><Link className="btn btn-outline" href="/academy">Explore the Academy <ArrowRight aria-hidden="true" /></Link></div>
         </div>
       </section>
 
       <section className="home-conversation" aria-labelledby="conversation-title">
         <div className="wrap home-conversation-grid" {...aosProps("fade-up")}>
           <div><p className="home-kicker">MAKE THE NEXT MOVE</p><h2 id="conversation-title">Bring us the question. We&apos;ll help connect the dots.</h2><p>Talk to DGCC TECH about a project, service quotation, technology product or training opportunity.</p></div>
-          <div className="home-conversation-actions"><Link className="btn btn-gold" href="/contact">Start a conversation <FaArrowRight aria-hidden="true" /></Link><a href={createWhatsAppHref("Hello DGCC TECH, I would like to discuss a project, request a quotation or enquire about training.")} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <FaArrowUpRightFromSquare aria-hidden="true" /></a></div>
+          <div className="home-conversation-actions"><Link className="btn btn-gold" href="/contact">Start a conversation <ArrowRight aria-hidden="true" /></Link><a href={createWhatsAppHref("Hello DGCC TECH, I would like to discuss a project, request a quotation or enquire about training.")} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <ArrowUpRight aria-hidden="true" /></a></div>
         </div>
       </section>
     </div>

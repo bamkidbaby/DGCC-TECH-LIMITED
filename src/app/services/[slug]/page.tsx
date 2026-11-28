@@ -2,293 +2,46 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { IconType } from "react-icons";
-import {
-  FaArrowRight,
-  FaChalkboardUser,
-  FaCircleCheck,
-  FaCode,
-  FaDesktop,
-  FaFileLines,
-  FaKeyboard,
-  FaLightbulb,
-  FaPenRuler,
-  FaPrint,
-  FaScrewdriverWrench,
-  FaShieldHalved,
-} from "react-icons/fa6";
+import type { ComponentType } from "react";
+import type { IconProps } from "@phosphor-icons/react";
+import { ArrowRight, CheckCircle, Code, Desktop, FileText, Keyboard, Lightbulb, PaintBrush, Printer, ShieldCheck, Student, Wrench } from "@phosphor-icons/react/ssr";
 import { aosProps } from "@/lib/aos";
 import { contactDetails, createWhatsAppHref, getServiceEnquiry } from "@/lib/contact";
 import { getService, services } from "@/lib/services";
 
-const serviceIcons: Record<string, IconType> = {
-  "website-design-development": FaCode,
-  "cyber-security": FaShieldHalved,
-  "computer-engineering-it-support": FaScrewdriverWrench,
-  "branding-graphic-design": FaPenRuler,
-  "general-printing": FaPrint,
-  "tech-training": FaChalkboardUser,
-  "desktop-laptop-sales": FaDesktop,
-  "computer-accessories": FaKeyboard,
-  "it-consultancy": FaLightbulb,
-  "online-registrations": FaFileLines,
+const serviceIcons: Record<string, ComponentType<IconProps>> = { "website-design-development": Code, "cyber-security": ShieldCheck, "computer-engineering-it-support": Wrench, "branding-graphic-design": PaintBrush, "general-printing": Printer, "tech-training": Student, "desktop-laptop-sales": Desktop, "computer-accessories": Keyboard, "it-consultancy": Lightbulb, "online-registrations": FileText };
+
+const processByService: Record<string, Array<[string, string]>> = {
+  "website-design-development": [["Share the brief", "Tell us about your organisation, audience, pages and features."], ["Plan the scope", "We discuss the right website approach and provide a quotation."], ["Build and review", "The agreed website is designed and developed around the approved scope."], ["Launch with clarity", "We confirm the next steps for putting the completed site to work."]],
+  "general-printing": [["Describe the item", "Send the material, quantity, size and any artwork or design need."], ["Confirm the job", "We check the requirements and provide a quotation for the agreed work."], ["Prepare production", "Artwork and print details are confirmed before the job moves ahead."], ["Collect or follow up", "The team confirms the appropriate handover arrangement for the order."]],
+  "tech-training": [["Choose a learning area", "Tell us which practical technology subject you want to explore."], ["Confirm current options", "Discuss available formats, course information and enrolment."], ["Prepare to learn", "Receive the relevant details before your training begins."], ["Build through practice", "Apply the learning through the practical work in the agreed course."]],
 };
+const defaultProcess: Array<[string, string]> = [["Make an enquiry", "Tell the team what you need help with and any useful context."], ["Assess the requirement", "We discuss the issue, item or outcome and clarify the scope."], ["Agree the next step", "You receive guidance and a quotation where the requested work requires one."], ["Deliver and follow up", "The agreed service is carried out with the appropriate follow-up."]];
 
-export function generateStaticParams() {
-  return services.map(({ slug }) => ({ slug }));
-}
+export function generateStaticParams() { return services.map(({ slug }) => ({ slug })); }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const service = getService((await params).slug); return service ? { title: `${service.title} | DGCC TECH`, description: service.description } : { title: "Service not found" }; }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const service = getService(slug);
-
-  if (!service) {
-    return { title: "Service not found" };
-  }
-
-  return {
-    title: service.title,
-    description: service.description,
-  };
-}
-
-export default async function ServicePage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const service = getService(slug);
-
-  if (!service) {
-    notFound();
-  }
-
+export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
+  const service = getService((await params).slug);
+  if (!service) notFound();
   const ServiceIcon = serviceIcons[service.slug];
   const enquiry = getServiceEnquiry(service.slug, service.title);
   const contactHref = `/contact?service=${encodeURIComponent(service.cardTitle)}`;
-
-  return (
-    <main className="service-detail page">
-      <section className="service-detail-hero navy">
-        <div className="wrap">
-          <nav
-            aria-label="Breadcrumb"
-            className="breadcrumbs"
-            {...aosProps("fade-down", { duration: 650 })}
-          >
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/services">Services</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{service.title}</span>
-          </nav>
-          <div className="service-detail-grid">
-            <div
-              className="service-detail-copy"
-              {...aosProps("fade-right", { duration: 700 })}
-            >
-              <p className="hero-eyebrow">{service.category}</p>
-              <h1>{service.title}</h1>
-              <p className="lede">{service.description}</p>
-              <div className="cta">
-                <a
-                  className="btn btn-gold"
-                  href={createWhatsAppHref(enquiry.message)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {enquiry.label}
-                </a>
-                <Link className="btn btn-ghost" href={contactHref}>
-                  Request a quotation
-                </Link>
-              </div>
-            </div>
-            <figure
-              className="service-detail-image"
-              {...aosProps("fade-left", { duration: 700 })}
-            >
-              <Image
-                src={service.image}
-                alt={service.imageAlt}
-                fill
-                priority
-                sizes="(max-width: 800px) 100vw, 50vw"
-                className="hero-photo"
-              />
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap service-overview">
-          <div
-            className="service-overview-copy"
-            {...aosProps("fade-right", { duration: 650 })}
-          >
-            <p className="service-eyebrow">Service overview</p>
-            <h2>Practical support, shaped around your needs.</h2>
-            <p>{service.overview}</p>
-          </div>
-          <aside
-            className="service-overview-panel"
-            {...aosProps("fade-left", { delay: 80, duration: 650 })}
-          >
-            <span className="service-icon" aria-hidden="true">
-              <ServiceIcon />
-            </span>
-            <h3>Who this service is for</h3>
-            <p>{service.audience}</p>
-            <Link className="textlink" href={contactHref}>
-              Discuss your requirements
-              <FaArrowRight aria-hidden="true" focusable="false" />
-            </Link>
-          </aside>
-        </div>
-      </section>
-
-      <section className="section alt">
-        <div className="wrap">
-          <div className="section-head" {...aosProps("fade-down")}>
-            <p className="service-eyebrow">Service options</p>
-            <h2>What we can help with</h2>
-            <p>{service.description}</p>
-          </div>
-          <div className="service-offering-grid">
-            {service.examples.map((example, index) => (
-              <article
-                className="service-offering-card"
-                key={example}
-                {...aosProps(index % 2 === 0 ? "fade-up" : "fade-left", {
-                  delay: Math.min(index * 60, 240),
-                  duration: 600,
-                })}
-              >
-                <span className="service-icon" aria-hidden="true">
-                  <ServiceIcon />
-                </span>
-                <h3>{example}</h3>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <div className="section-head" {...aosProps("fade-down")}>
-            <p className="service-eyebrow">Why DGCC Tech</p>
-            <h2>Benefits for your work</h2>
-          </div>
-          <div className="service-benefit-grid">
-            {service.benefits.map((benefit, index) => (
-              <article
-                className="service-benefit-card"
-                key={benefit}
-                {...aosProps(index % 2 === 0 ? "fade-up" : "fade-right", {
-                  delay: Math.min(index * 70, 210),
-                  duration: 600,
-                })}
-              >
-                <FaCircleCheck aria-hidden="true" focusable="false" />
-                <p>{benefit}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section alt">
-        <div className="wrap">
-          <div
-            className="service-deliverables"
-            {...aosProps("zoom-in-up", { duration: 650 })}
-          >
-            <div>
-              <p className="service-eyebrow">Agreed scope</p>
-              <h2>What to expect</h2>
-            </div>
-            <div>
-              <ul className="service-deliverables-list">
-                {service.deliverables.map((deliverable) => (
-                  <li key={deliverable}>
-                    <FaCircleCheck aria-hidden="true" focusable="false" />
-                    {deliverable}
-                  </li>
-                ))}
-              </ul>
-              <p className="service-detail-note">
-                Pricing is provided by quotation for the requested work.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <div className="section-head" {...aosProps("fade-down")}>
-            <p className="service-eyebrow">Helpful information</p>
-            <h2>Frequently asked questions</h2>
-          </div>
-          <div className="faq">
-            {service.faqs.map(({ question, answer }, index) => (
-              <details
-                key={question}
-                {...aosProps(index % 2 === 0 ? "fade-up" : "fade-left", {
-                  delay: index * 70,
-                  duration: 600,
-                })}
-              >
-                <summary>{question}</summary>
-                <p>{answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="cta-band navy">
-        <div className="wrap cta-inner">
-          <div {...aosProps("fade-right", { duration: 650 })}>
-            <h2>
-              {service.slug === "computer-engineering-it-support"
-                ? "Ask about computer engineering and IT support"
-                : `Ask about ${service.title.toLowerCase()}`}
-            </h2>
-            <p>
-              Contact the team with your requirements to discuss the service
-              and request a quotation.
-            </p>
-            <p className="service-contact-phone">
-              Or call <a href={contactDetails.phoneHref}>{contactDetails.phoneDisplay}</a>
-            </p>
-          </div>
-          <div
-            className="cta"
-            {...aosProps("fade-left", { delay: 80, duration: 650 })}
-          >
-            <Link className="btn btn-gold" href={contactHref}>
-              Request a quotation
-              <FaArrowRight aria-hidden="true" focusable="false" />
-            </Link>
-            <a
-              className="btn btn-ghost"
-              href={createWhatsAppHref(enquiry.message)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {enquiry.label}
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
+  const relatedServices = services.filter((item) => item.slug !== service.slug).slice(0, 3);
+  const process = processByService[service.slug] ?? defaultProcess;
+  const heroVariant = service.slug === "general-printing" || service.slug === "branding-graphic-design" ? "service-detail-hero--reverse" : service.slug === "cyber-security" || service.slug === "it-consultancy" ? "service-detail-hero--offset" : "";
+  return <main className="service-detail page">
+    <section className={`service-detail-hero navy ${heroVariant}`}><div className="wrap">
+      <nav aria-label="Breadcrumb" className="breadcrumbs" {...aosProps("fade-down", { duration: 650 })}><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/services">Services</Link><span aria-hidden="true">/</span><span aria-current="page">{service.title}</span></nav>
+      <div className="service-detail-grid"><div className="service-detail-copy" {...aosProps("fade-right", { duration: 700 })}><p className="hero-eyebrow">{service.category}</p><h1>{service.title}</h1><p className="lede">{service.description}</p><div className="cta"><a className="btn btn-gold" href={createWhatsAppHref(enquiry.message)} target="_blank" rel="noopener noreferrer" data-analytics-event="service_enquiry_click" data-analytics-location="service_hero" data-analytics-service={service.title}>{enquiry.label}</a><Link className="btn btn-ghost" href={contactHref}>Request a quotation</Link></div></div><figure className="service-detail-image" {...aosProps("fade-left", { duration: 700 })}><Image src={service.image} alt={service.imageAlt} fill priority sizes="(max-width: 800px) 100vw, 50vw" className="hero-photo" /><figcaption>Illustrative service image</figcaption></figure></div>
+    </div></section>
+    <section className="section"><div className="wrap service-overview"><div className="service-overview-copy" {...aosProps("fade-right")}><p className="service-eyebrow">The practical need</p><h2>Support that starts with the work in front of you.</h2><p>{service.overview}</p><p>Every request is discussed around your actual requirements, so the team can identify a sensible next step before work is agreed.</p></div><aside className="service-overview-panel" {...aosProps("fade-left", { delay: 80 })}><span className="service-icon" aria-hidden="true"><ServiceIcon /></span><h3>Who this is for</h3><p>{service.audience}</p><Link className="textlink" href={contactHref}>Discuss your requirements <ArrowRight aria-hidden="true" /></Link></aside></div></section>
+    <section className="section alt"><div className="wrap"><div className="section-head"><p className="service-eyebrow">What we offer</p><h2>Services shaped around the task.</h2><p>{service.description}</p></div><div className="service-offering-grid">{service.examples.map((example, index) => <article className="service-offering-card" key={example} {...aosProps("fade-up", { delay: index * 60 })}><span className="service-icon" aria-hidden="true"><ServiceIcon /></span><h3>{example}</h3></article>)}</div></div></section>
+    <section className="section"><div className="wrap service-proof-layout"><figure className="service-proof-image" {...aosProps("fade-right")}><Image src={service.image} alt={service.imageAlt} fill sizes="(max-width: 850px) 100vw, 42vw" className="hero-photo" /><figcaption>Illustrative image representing this service area</figcaption></figure><div className="service-proof-copy" {...aosProps("fade-left", { delay: 80 })}><p className="service-eyebrow">Why DGCC TECH</p><h2>Clear advice and connected support.</h2><div className="service-benefit-list">{service.benefits.map((benefit) => <p key={benefit}><CheckCircle aria-hidden="true" />{benefit}</p>)}</div><p className="service-detail-note">We only describe support that is listed and can be discussed with the team; scope and pricing are confirmed by quotation.</p></div></div></section>
+    <section className="section alt"><div className="wrap"><div className="section-head"><p className="service-eyebrow">How it works</p><h2>A straightforward way to get started.</h2></div><ol className="process-grid service-process">{process.map(([title, text], index) => <li key={title} {...aosProps("fade-up", { delay: index * 60 })}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p></li>)}</ol></div></section>
+    <section className="section"><div className="wrap service-deliverables" {...aosProps("zoom-in-up")}><div><p className="service-eyebrow">Agreed scope</p><h2>What you can expect</h2></div><div><ul className="service-deliverables-list">{service.deliverables.map((deliverable) => <li key={deliverable}><CheckCircle aria-hidden="true" />{deliverable}</li>)}</ul><p className="service-detail-note">Pricing is provided by quotation for the requested work.</p></div></div></section>
+    <section className="section alt"><div className="wrap"><div className="section-head"><p className="service-eyebrow">Related services</p><h2>More ways we can help.</h2></div><div className="related-services">{relatedServices.map((item) => <Link key={item.slug} href={`/services/${item.slug}`}><span>{item.category}</span><strong>{item.title}</strong><ArrowRight aria-hidden="true" /></Link>)}</div></div></section>
+    <section className="section"><div className="wrap"><div className="section-head"><p className="service-eyebrow">Helpful information</p><h2>Questions before you enquire</h2></div><div className="faq">{service.faqs.map(({ question, answer }) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
+    <section className="cta-band navy"><div className="wrap cta-inner"><div><h2>Need professional support with this?</h2><p>Tell us what you need and the team can help you take the right next step.</p><p className="service-contact-phone">Or call <a href={contactDetails.phoneHref}>{contactDetails.phoneDisplay}</a></p></div><div className="cta"><a className="btn btn-gold" href={createWhatsAppHref(enquiry.message)} target="_blank" rel="noopener noreferrer" data-analytics-event="service_enquiry_click" data-analytics-location="service_cta_band" data-analytics-service={service.title}>{enquiry.label}</a><Link className="btn btn-ghost" href={contactHref}>Request a quotation <ArrowRight aria-hidden="true" /></Link></div></div></section>
+  </main>;
 }

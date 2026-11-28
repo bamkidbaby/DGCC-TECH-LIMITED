@@ -4,13 +4,13 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  FaArrowRight,
-  FaArrowUpRightFromSquare,
-  FaCheck,
-  FaChevronDown,
-  FaPhone,
-  FaGraduationCap,
-} from "react-icons/fa6";
+  ArrowRight,
+  ArrowUpRight,
+  CaretDown,
+  Check,
+  GraduationCap,
+  Phone,
+} from "@phosphor-icons/react";
 import { aosProps, type AosAnimation } from "@/lib/aos";
 import { contactDetails, createWhatsAppHref } from "@/lib/contact";
 import { services } from "@/lib/services";
@@ -100,7 +100,7 @@ const pageHeroes: Record<
     title: "About DGCC Tech",
     description:
       "We connect people, businesses and schools to technology that works, and to the people who keep it working.",
-    image: "/images/services/it-consultancy.jpg",
+    image: "/images/services/modern-dgcc-tech-training-reception.jpg",
     imageAlt: "Colleagues collaborating around a laptop in a workspace",
     primary: { label: "Explore our services", href: "/services" },
     secondary: { label: "Talk to our team", href: "/contact" },
@@ -164,7 +164,7 @@ function PageHero({ page }: { page: InnerPage }) {
             <div className="cta">
               <a className="btn btn-gold" href={hero.primary.href}>
                 {hero.primary.phone && (
-                  <FaPhone aria-hidden="true" focusable="false" />
+                  <Phone aria-hidden="true" />
                 )}
                 {hero.primary.label}
               </a>
@@ -325,19 +325,19 @@ function HomeHero() {
         </div>
         <ul className="assure">
           <li>
-            <FaCheck aria-hidden="true" focusable="false" />
+            <Check aria-hidden="true" />
             Experienced team
           </li>
           <li>
-            <FaCheck aria-hidden="true" focusable="false" />
+            <Check aria-hidden="true" />
             Quality service
           </li>
           <li>
-            <FaCheck aria-hidden="true" focusable="false" />
+            <Check aria-hidden="true" />
             Affordable prices
           </li>
           <li>
-            <FaCheck aria-hidden="true" focusable="false" />
+            <Check aria-hidden="true" />
             Customer satisfaction
           </li>
         </ul>
@@ -400,7 +400,7 @@ export default function DgccLanding({
                         make better use of technology.
                       </p>
                       <Link className="textlink" href="/about">
-                        Discover the company <FaArrowRight aria-hidden="true" />
+                        Discover the company <ArrowRight aria-hidden="true" />
                       </Link>
                     </div>
                     <div
@@ -464,7 +464,7 @@ export default function DgccLanding({
                           </p>
                           <Link href="/services">
                             Explore digital services{" "}
-                            <FaArrowRight aria-hidden="true" />
+                            <ArrowRight aria-hidden="true" />
                           </Link>
                         </div>
                       </article>
@@ -481,7 +481,7 @@ export default function DgccLanding({
                           </p>
                           <Link href="/services/branding-graphic-design">
                             Explore creative services{" "}
-                            <FaArrowRight aria-hidden="true" />
+                            <ArrowRight aria-hidden="true" />
                           </Link>
                         </div>
                         <figure>
@@ -522,7 +522,7 @@ export default function DgccLanding({
                             )}
                           >
                             Enquire about products{" "}
-                            <FaArrowRight aria-hidden="true" />
+                            <ArrowRight aria-hidden="true" />
                           </a>
                         </div>
                       </article>
@@ -539,7 +539,7 @@ export default function DgccLanding({
                           </p>
                           <Link href="/academy">
                             Explore the Academy{" "}
-                            <FaArrowRight aria-hidden="true" />
+                            <ArrowRight aria-hidden="true" />
                           </Link>
                         </div>
                         <figure>
@@ -565,7 +565,7 @@ export default function DgccLanding({
                       <p className="service-eyebrow">Explore our services</p>
                       <h2>Specialist work, connected by a wider view.</h2>
                       <Link className="textlink" href="/services">
-                        View every service <FaArrowRight aria-hidden="true" />
+                        View every service <ArrowRight aria-hidden="true" />
                       </Link>
                     </div>
                     <div className="home-services-editorial">
@@ -597,7 +597,7 @@ export default function DgccLanding({
                             <span>{offering.description}</span>
                             <Link href={`/services/${offering.slug}`}>
                               Explore service{" "}
-                              <FaArrowRight aria-hidden="true" />
+                              <ArrowRight aria-hidden="true" />
                             </Link>
                           </div>
                         </article>
@@ -640,7 +640,7 @@ export default function DgccLanding({
                       </ul>
                       <Link className="textlink" href="/about">
                         Why work with DGCC TECH{" "}
-                        <FaArrowRight aria-hidden="true" />
+                        <ArrowRight aria-hidden="true" />
                       </Link>
                     </div>
                   </div>
@@ -666,7 +666,7 @@ export default function DgccLanding({
                         )}
                       >
                         Enquire about products{" "}
-                        <FaArrowRight aria-hidden="true" />
+                        <ArrowRight aria-hidden="true" />
                       </a>
                     </div>
                     <div
@@ -710,7 +710,7 @@ export default function DgccLanding({
                       </p>
                       <Link className="textlink" href="/portfolio">
                         Explore our portfolio approach{" "}
-                        <FaArrowRight aria-hidden="true" />
+                        <ArrowRight aria-hidden="true" />
                       </Link>
                     </div>
                     <div
@@ -761,7 +761,7 @@ export default function DgccLanding({
                       </p>
                       <Link className="btn btn-outline" href="/academy">
                         Explore the Academy{" "}
-                        <FaGraduationCap aria-hidden="true" />
+                        <GraduationCap aria-hidden="true" />
                       </Link>
                     </div>
                   </div>
@@ -824,7 +824,7 @@ export default function DgccLanding({
                     </div>
                     <div className="home-conversion-actions">
                       <Link className="btn btn-gold" href="/contact">
-                        Start a project <FaArrowRight aria-hidden="true" />
+                        Start a project <ArrowRight aria-hidden="true" />
                       </Link>
                       <Link className="btn btn-ghost" href="/services">
                         Explore our services
@@ -950,7 +950,7 @@ export default function DgccLanding({
                                   href={`/services/${offering.slug}`}
                                 >
                                   Explore this service{" "}
-                                  <FaArrowRight aria-hidden="true" />
+                                  <ArrowRight aria-hidden="true" />
                                 </Link>
                               </div>
                             </article>
@@ -1006,7 +1006,7 @@ export default function DgccLanding({
                             )}
                           >
                             Enquire about products{" "}
-                            <FaArrowRight aria-hidden="true" />
+                            <ArrowRight aria-hidden="true" />
                           </a>
                         </div>
                         <figure
@@ -1088,7 +1088,7 @@ export default function DgccLanding({
                           </p>
                           <Link className="btn btn-gold" href="/academy">
                             Enrol for Training{" "}
-                            <FaGraduationCap aria-hidden="true" />
+                            <GraduationCap aria-hidden="true" />
                           </Link>
                         </div>
                         <Image
@@ -1156,7 +1156,7 @@ export default function DgccLanding({
                             >
                               <summary>
                                 {question}
-                                <FaChevronDown
+                                <CaretDown
                                   className="faq-chevron"
                                   aria-hidden="true"
                                 />
@@ -1208,7 +1208,7 @@ export default function DgccLanding({
                   </div>
                   <div>
                     <dt>Registration</dt>
-                    <dd>BN 3520720</dd>
+                    <dd>RC 9977786</dd>
                   </div>
                   <div>
                     <dt>Based in</dt>
@@ -1223,6 +1223,10 @@ export default function DgccLanding({
                     <dd>
                       <a href={contactDetails.phoneHref}>
                         {contactDetails.phoneDisplay}
+                      </a>
+                      <br />
+                      <a href={contactDetails.secondPhoneHref}>
+                        {contactDetails.secondPhoneDisplay}
                       </a>
                     </dd>
                   </div>
@@ -1504,7 +1508,7 @@ export default function DgccLanding({
                           href={`/services/${offering.slug}`}
                         >
                           Explore service{" "}
-                          <FaArrowRight
+                          <ArrowRight
                             className="service-showcase-arrow"
                             aria-hidden="true"
                             focusable="false"
@@ -1559,7 +1563,7 @@ export default function DgccLanding({
                           href={`/services/${offering.slug}`}
                         >
                           Learn about this service{" "}
-                          <FaArrowRight
+                          <ArrowRight
                             className="service-card-arrow"
                             aria-hidden="true"
                             focusable="false"
@@ -1586,7 +1590,10 @@ export default function DgccLanding({
                       <a className="big-link" href={contactDetails.phoneHref}>
                         {contactDetails.phoneDisplay}
                       </a>
-                      <a className="big-link" href={contactDetails.secondPhoneHref}>
+                      <a
+                        className="big-link"
+                        href={contactDetails.secondPhoneHref}
+                      >
                         {contactDetails.secondPhoneDisplay}
                       </a>
                       <a
@@ -1625,7 +1632,7 @@ export default function DgccLanding({
                         href={contactDetails.mapsHref}
                       >
                         Open in Google Maps
-                        <FaArrowUpRightFromSquare
+                        <ArrowUpRight
                           aria-hidden="true"
                           focusable="false"
                         />
@@ -1725,7 +1732,7 @@ export default function DgccLanding({
                     >
                       <summary>
                         {question}
-                        <FaChevronDown
+                        <CaretDown
                           className="faq-chevron"
                           aria-hidden="true"
                           focusable="false"
@@ -1756,10 +1763,10 @@ export default function DgccLanding({
               <div className="cta">
                 <Link className="btn btn-gold" href="/contact">
                   Start a Project
-                  <FaArrowRight aria-hidden="true" focusable="false" />
+                  <ArrowRight aria-hidden="true" />
                 </Link>
                 <a className="btn btn-ghost" href={contactDetails.phoneHref}>
-                  <FaPhone aria-hidden="true" focusable="false" />
+                  <Phone aria-hidden="true" />
                   Call {contactDetails.phoneDisplay}
                 </a>
               </div>

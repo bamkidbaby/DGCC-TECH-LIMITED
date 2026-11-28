@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Manrope } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import AnalyticsTracker from "@/components/analytics-tracker";
 import AosInitializer from "@/components/aos-initializer";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
@@ -26,6 +28,7 @@ const SITE_TITLE = `${SITE_NAME} | ${SITE_TAGLINE}`;
 const SITE_DESCRIPTION =
   "Web design, IT support, cyber security, branding, printing and tech training from DGCC Tech Limited.";
 const OG_IMAGE = "/images/og-image.png"; // 1200x630
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -101,9 +104,9 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  // verification: {
-  //   google: "your-google-search-console-token",
-  // },
+  verification: {
+    google: "rzMHdwJGiJWzpKqCjrYzlwEzq0OKDtVtXebyvCTE9tw",
+  },
 };
 
 export const viewport: Viewport = {
@@ -126,7 +129,7 @@ const jsonLd = {
       description: SITE_DESCRIPTION,
       slogan: SITE_TAGLINE,
       telephone: "+2347045371328",
-      email: "support@dgcctechsolutions.com",
+      email: "info@dgcctechsolutions.com",
       address: {
         "@type": "PostalAddress",
         streetAddress: "3, Akinguroye Street, Toluwalase Estate, ASB Bus Stop",
@@ -142,7 +145,7 @@ const jsonLd = {
       contactPoint: {
         "@type": "ContactPoint",
         telephone: "+2347045371328",
-        email: "support@dgcctechsolutions.com",
+        email: "info@dgcctechsolutions.com",
         contactType: "customer service",
         areaServed: "NG",
         availableLanguage: "English",
@@ -200,10 +203,12 @@ export default function RootLayout({
           }}
         />
         <AosInitializer />
+        <AnalyticsTracker />
         <SiteHeader />
         {children}
         <SiteFooter />
         <TawkToWidget />
+        {GA_ID && /^G-[A-Z0-9]+$/i.test(GA_ID) ? <GoogleAnalytics gaId={GA_ID} /> : null}
       </body>
     </html>
   );

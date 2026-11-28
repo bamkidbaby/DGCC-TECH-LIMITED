@@ -4,10 +4,10 @@ export const contactDetails = {
   secondPhoneDisplay: "+234 708 252 3166",
   secondPhoneHref: "tel:+2347082523166",
   whatsappNumber: "2347045371328",
-  email: "support@dgcctechsolutions.com",
+  email: "info@dgcctechsolutions.com",
   emails: [
-    "support@dgcctechsolutions.com",
     "info@dgcctechsolutions.com",
+    "support@dgcctechsolutions.com",
     "academy@dgcctechsolutions.com",
   ],
   address:
