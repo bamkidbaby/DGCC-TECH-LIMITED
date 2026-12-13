@@ -163,9 +163,7 @@ function PageHero({ page }: { page: InnerPage }) {
             <p className="lede">{hero.description}</p>
             <div className="cta">
               <a className="btn btn-gold" href={hero.primary.href}>
-                {hero.primary.phone && (
-                  <Phone aria-hidden="true" />
-                )}
+                {hero.primary.phone && <Phone aria-hidden="true" />}
                 {hero.primary.label}
               </a>
               {hero.secondary && (
@@ -596,8 +594,7 @@ export default function DgccLanding({
                             <h3>{offering.cardTitle}</h3>
                             <span>{offering.description}</span>
                             <Link href={`/services/${offering.slug}`}>
-                              Explore service{" "}
-                              <ArrowRight aria-hidden="true" />
+                              Explore service <ArrowRight aria-hidden="true" />
                             </Link>
                           </div>
                         </article>
@@ -665,8 +662,7 @@ export default function DgccLanding({
                           "Hello DGCC TECH, I am interested in computers or accessories. Please share the current options, specifications and prices for my needs.",
                         )}
                       >
-                        Enquire about products{" "}
-                        <ArrowRight aria-hidden="true" />
+                        Enquire about products <ArrowRight aria-hidden="true" />
                       </a>
                     </div>
                     <div
@@ -760,8 +756,7 @@ export default function DgccLanding({
                         and cybersecurity.
                       </p>
                       <Link className="btn btn-outline" href="/academy">
-                        Explore the Academy{" "}
-                        <GraduationCap aria-hidden="true" />
+                        Explore the Academy <GraduationCap aria-hidden="true" />
                       </Link>
                     </div>
                   </div>
@@ -1350,7 +1345,7 @@ export default function DgccLanding({
                   >
                     <figure className="audience-card-image">
                       <Image
-                        src="/images/services/it-consultancy.jpg"
+                        src="/images/about/businesses-and-offices.jpeg"
                         alt="Technology consultation in a professional workspace"
                         fill
                         sizes="(max-width: 820px) 100vw, 58vw"
@@ -1372,7 +1367,7 @@ export default function DgccLanding({
                   >
                     <figure className="audience-card-image">
                       <Image
-                        src="/images/services/tech-training.jpg"
+                        src="/images/about/schools.jpeg"
                         alt="Technology learning and training environment"
                         fill
                         sizes="(max-width: 820px) 100vw, 42vw"
@@ -1394,7 +1389,7 @@ export default function DgccLanding({
                   >
                     <figure className="audience-card-image">
                       <Image
-                        src="/images/services/web-development.jpg"
+                        src="/images/about/online-sellers.jpeg"
                         alt="Online business website work in progress"
                         fill
                         sizes="(max-width: 820px) 100vw, 42vw"
@@ -1416,7 +1411,7 @@ export default function DgccLanding({
                   >
                     <figure className="audience-card-image">
                       <Image
-                        src="/images/services/computer-sales.jpg"
+                        src="/images/about/individuals.jpeg"
                         alt="Computer technology for personal work and study"
                         fill
                         sizes="(max-width: 820px) 100vw, 58vw"
@@ -1438,7 +1433,7 @@ export default function DgccLanding({
                   >
                     <figure className="audience-card-image">
                       <Image
-                        src="/images/services/it-support.jpg"
+                        src="/images/about/abroad-clients.jpeg"
                         alt="Remote technical support workspace"
                         fill
                         sizes="(max-width: 820px) 100vw, 45vw"
@@ -1632,10 +1627,7 @@ export default function DgccLanding({
                         href={contactDetails.mapsHref}
                       >
                         Open in Google Maps
-                        <ArrowUpRight
-                          aria-hidden="true"
-                          focusable="false"
-                        />
+                        <ArrowUpRight aria-hidden="true" focusable="false" />
                       </a>
                     </div>
                   </div>
