@@ -1,0 +1,27 @@
+name: Supabase weekly backup
+on:
+  schedule:
+    - cron: "43 5 * * 1"
+  workflow_dispatch:
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.8.0
+      - name: Export and encrypt
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          test -n "$PASSPHRASE"
+          supabase db dump --db-url "$DB_URL" -f schema.sql
+          supabase db dump --db-url "$DB_URL" --data-only -f data.sql
+          tar -czf - schema.sql data.sql | gpg --batch --symmetric --cipher-algo AES256 --passphrase "$PASSPHRASE" -o backup.tar.gz.gpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: supabase-backup
+          path: backup.tar.gz.gpg
+          retention-days: 30
