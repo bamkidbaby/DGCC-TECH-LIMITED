@@ -1,19 +1,4 @@
-export type Service = {
-  slug: string;
-  id: string;
-  title: string;
-  cardTitle: string;
-  description: string;
-  image: string;
-  imageAlt: string;
-  category: string;
-  overview: string;
-  audience: string;
-  examples: string[];
-  benefits: string[];
-  deliverables: string[];
-  faqs: Array<{ question: string; answer: string }>;
-};
+import type { Service } from "./types";
 
 export const services: Service[] = [
   {
@@ -397,6 +382,3 @@ export const services: Service[] = [
   },
 ];
 
-export function getService(slug: string) {
-  return services.find((service) => service.slug === slug);
-}

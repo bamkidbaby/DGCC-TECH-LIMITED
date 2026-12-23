@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { services } from "@/lib/services";
-
-const baseUrl = "https://www.dgcctechsolutions.com";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const updated = new Date();
@@ -14,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     ...services.map(({ slug }) => `/services/${slug}`),
   ].map((path) => ({
-    url: `${baseUrl}${path}`,
+    url: `${SITE_URL}${path}`,
     lastModified: updated,
   }));
 }

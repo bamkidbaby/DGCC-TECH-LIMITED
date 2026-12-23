@@ -25,8 +25,26 @@ const serviceOptions = [
   "Graphic Design",
   "Cyber Security",
   "Technology Training",
+  "Desktop and Laptop Sales",
+  "Computer Accessories",
+  "IT Consultancy",
+  "Online Registrations",
   "Other Enquiries",
 ] as const;
+
+// Service pages link here with the service's card title; map it to a form option.
+const optionByService: Record<string, (typeof serviceOptions)[number]> = {
+  "Website Design and Development": "Web Development",
+  "Cyber security": "Cyber Security",
+  "Computer Engineering and IT support": "Computer Engineering and IT Support",
+  "Branding and Graphic designing": "Printing and Branding",
+  "General Printing": "Printing and Branding",
+  "Tech training": "Technology Training",
+  "Desktop and Laptop Sales": "Desktop and Laptop Sales",
+  "Computer Accessories": "Computer Accessories",
+  "IT consultancy": "IT Consultancy",
+  "Online Registrations": "Online Registrations",
+};
 
 const contactFaqs = [
   ["How can I request a DGCC TECH service?", "Choose the service that best matches your need, describe your requirements and send the enquiry on WhatsApp. The team can discuss the appropriate next step and quotation."],
@@ -43,16 +61,16 @@ const enquiryPaths = [
 ] as const;
 
 const emailContacts = [
-  ["General enquiries", "info@dgcctechsolutions.com"],
-  ["Technical support", "support@dgcctechsolutions.com"],
-  ["Academy enquiries", "academy@dgcctechsolutions.com"],
+  ["General enquiries", contactDetails.emails[0]],
+  ["Technical support", contactDetails.emails[1]],
+  ["Academy enquiries", contactDetails.emails[2]],
 ] as const;
 
 type FormValues = { name: string; email: string; phone: string; organisation: string; service: string; subject: string; message: string };
 const blankForm: FormValues = { name: "", email: "", phone: "", organisation: "", service: "", subject: "", message: "" };
 
 export default function ContactPage({ initialService }: { initialService?: string }) {
-  const [form, setForm] = useState<FormValues>({ ...blankForm, service: serviceOptions.includes(initialService as (typeof serviceOptions)[number]) ? initialService! : "" });
+  const [form, setForm] = useState<FormValues>({ ...blankForm, service: optionByService[initialService ?? ""] ?? "" });
   const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>({});
   const [submitting, setSubmitting] = useState(false);
   const [handoffNote, setHandoffNote] = useState("");

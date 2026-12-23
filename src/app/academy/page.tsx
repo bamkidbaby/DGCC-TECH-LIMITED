@@ -5,7 +5,7 @@ import { ArrowRight, Check, GraduationCap } from "@phosphor-icons/react/ssr";
 import { aosProps } from "@/lib/aos";
 import { createWhatsAppHref } from "@/lib/contact";
 
-export const metadata: Metadata = { title: "DGCC TECH Academy | Technology Training in Lagos", description: "Practical web development, graphic design, computer engineering and cyber security training from DGCC TECH Academy." };
+export const metadata: Metadata = { title: "Technology Training Academy", alternates: { canonical: "/academy" }, description: "Practical web development, graphic design, computer engineering and cyber security training from DGCC TECH Academy." };
 const disciplines = [
   ["Web development", "Learn the practical foundations involved in planning and building modern websites.", "/images/services/web-development.jpg"],
   ["Graphic design", "Develop visual communication skills for branding, print materials and digital use.", "/images/services/branding.jpg"],

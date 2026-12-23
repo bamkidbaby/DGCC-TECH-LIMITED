@@ -19,7 +19,7 @@ const processByService: Record<string, Array<[string, string]>> = {
 const defaultProcess: Array<[string, string]> = [["Make an enquiry", "Tell the team what you need help with and any useful context."], ["Assess the requirement", "We discuss the issue, item or outcome and clarify the scope."], ["Agree the next step", "You receive guidance and a quotation where the requested work requires one."], ["Deliver and follow up", "The agreed service is carried out with the appropriate follow-up."]];
 
 export function generateStaticParams() { return services.map(({ slug }) => ({ slug })); }
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const service = getService((await params).slug); return service ? { title: `${service.title} | DGCC TECH`, description: service.description } : { title: "Service not found" }; }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const service = getService((await params).slug); return service ? { title: service.title, description: service.description, alternates: { canonical: `/services/${service.slug}` } } : { title: "Service not found" }; }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const service = getService((await params).slug);

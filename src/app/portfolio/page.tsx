@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "@phosphor-icons/react/ssr";
 import { aosProps } from "@/lib/aos";
 
-export const metadata: Metadata = { title: "Portfolio | DGCC TECH", description: "How DGCC TECH approaches web, technology, creative and print work." };
+export const metadata: Metadata = { title: "Portfolio", alternates: { canonical: "/portfolio" }, description: "How DGCC TECH approaches web, technology, creative and print work." };
 const workAreas = [
   { title: "Digital presence", text: "Website design and development for organisations that need a clear, usable online home.", image: "/images/services/web-development.jpg", href: "/services/website-design-development" },
   { title: "Technical support", text: "Computer engineering, setup and IT support for the technology people rely on every day.", image: "/images/services/it-support.jpg", href: "/services/computer-engineering-it-support" },

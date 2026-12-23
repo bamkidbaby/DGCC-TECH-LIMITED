@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { services } from "@/lib/services";
+
+const FOUNDING_YEAR = 2020;
 
 type Statistic = {
   value: number;
@@ -10,7 +13,7 @@ type Statistic = {
 
 const statistics: Statistic[] = [
   {
-    value: 10,
+    value: services.length,
     label: "service areas",
     detail:
       "Technology, creative and practical support services listed by DGCC TECH.",
@@ -27,7 +30,7 @@ const statistics: Statistic[] = [
     detail: "In-person and online technology training options.",
   },
   {
-    value: 7,
+    value: new Date().getFullYear() - FOUNDING_YEAR,
     label: "years of operation",
     detail:
       "Providing reliable technology solutions, professional services and practical digital support since establishment.",

@@ -6,6 +6,9 @@ import AosInitializer from "@/components/aos-initializer";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import TawkToWidget from "@/components/tawk-to-widget";
+import { contactDetails } from "@/lib/contact";
+import { services } from "@/lib/services";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -20,8 +23,6 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.dgcctechsolutions.com";
 const SITE_NAME = "DGCC Tech Limited";
 const SITE_TAGLINE = "Connecting dots in tech";
 const SITE_TITLE = `${SITE_NAME} | ${SITE_TAGLINE}`;
@@ -58,13 +59,9 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: "technology",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "en_NG",
-    url: SITE_URL,
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
@@ -128,24 +125,21 @@ const jsonLd = {
       image: `${SITE_URL}${OG_IMAGE}`,
       description: SITE_DESCRIPTION,
       slogan: SITE_TAGLINE,
-      telephone: "+2347045371328",
-      email: "info@dgcctechsolutions.com",
+      telephone: contactDetails.phoneHref.replace("tel:", ""),
+      email: contactDetails.email,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "3, Akinguroye Street, Toluwalase Estate, ASB Bus Stop",
-        addressLocality: "Oke Aro",
-        addressRegion: "Ogun State",
-        addressCountry: "NG",
+        ...contactDetails.postalAddress,
       },
-      hasMap: "https://maps.app.goo.gl/WWMtxSqxRn7ZhQj88",
+      hasMap: contactDetails.mapsHref,
       areaServed: [
         { "@type": "Country", name: "Nigeria" },
         { "@type": "Place", name: "Worldwide (remote IT support)" },
       ],
       contactPoint: {
         "@type": "ContactPoint",
-        telephone: "+2347045371328",
-        email: "info@dgcctechsolutions.com",
+        telephone: contactDetails.phoneHref.replace("tel:", ""),
+        email: contactDetails.email,
         contactType: "customer service",
         areaServed: "NG",
         availableLanguage: "English",
@@ -153,17 +147,9 @@ const jsonLd = {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "DGCC Tech services",
-        itemListElement: [
-          "Website Design and Development",
-          "Cyber Security",
-          "Computer Engineering and IT Support",
-          "Branding and Graphic Design",
-          "General Printing",
-          "Tech Training",
-          "Desktop and Laptop Sales",
-        ].map((name) => ({
+        itemListElement: services.map(({ title }) => ({
           "@type": "Offer",
-          itemOffered: { "@type": "Service", name },
+          itemOffered: { "@type": "Service", name: title },
         })),
       },
       // sameAs: [

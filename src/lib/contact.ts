@@ -12,6 +12,13 @@ export const contactDetails = {
   ],
   address:
     "3, Akinguroye Street, Toluwalase Estate, ASB Bus Stop, Oke Aro, Ogun State.",
+  // The first address split into parts, for search-engine structured data.
+  postalAddress: {
+    streetAddress: "3, Akinguroye Street, Toluwalase Estate, ASB Bus Stop",
+    addressLocality: "Oke Aro",
+    addressRegion: "Ogun State",
+    addressCountry: "NG",
+  },
   secondAddress:
     "8, Badiru Road, Off Aralombo Road, Oke-aro Matogun, Ogun State.",
   mapsHref: "https://maps.app.goo.gl/WWMtxSqxRn7ZhQj88",

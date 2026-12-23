@@ -123,7 +123,7 @@ const pageHeroes: Record<
     image: "/images/contact-reception.jpg",
     imageAlt: "Modern office reception and client waiting area",
     primary: {
-      label: "Call +234 704 537 1328",
+      label: `Call ${contactDetails.phoneDisplay}`,
       href: contactDetails.phoneHref,
       phone: true,
     },
